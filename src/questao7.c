@@ -73,7 +73,7 @@ int compararPorLatitude(const void *a, const void *b) {
 }
 
 int main() {
-    setbuf(stdout, NULL); // Mostra mensagens no terminal imediatamente sem atraso
+    setbuf(stdout, NULL);
 
     static ListaCodigos lista = { .total = 0 };
     printf("A obter lista de codigos do IBGE...\n");
