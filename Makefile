@@ -2,7 +2,7 @@ CC = gcc
 CFLAGS = -std=c11 -Wall -Wextra -Wpedantic -Iinclude
 LIBS = -Llib -libge -lm -Wl,-rpath,'$$ORIGIN/lib'
 
-all: listarMunicipios questao1 questao2 questao3 questao5 questao6
+all: listarMunicipios questao1 questao2 questao3 questao5 questao6 questao7 questao8
 
 listarMunicipios: src/listarMunicipios.c
 	$(CC) $(CFLAGS) src/listarMunicipios.c $(LIBS) -o listarMunicipios
@@ -22,6 +22,11 @@ questao5: src/questao5.c
 questao6: src/questao6.c
 	$(CC) $(CFLAGS) src/questao6.c $(LIBS) -o questao6
 
+questao7: src/questao7.c
+	$(CC) $(CFLAGS) src/questao7.c $(LIBS) -o questao7
+
+questao8: src/questao8.c
+	$(CC) $(CFLAGS) src/questao8.c $(LIBS) -o questao8
 
 clean:
-	rm -f listarMunicipios questao1 questao2 questao3 questao5 questao6
+	rm -f listarMunicipios questao1 questao2 questao3 questao5 questao6 questao7 questao8
