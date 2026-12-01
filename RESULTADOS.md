@@ -109,3 +109,125 @@ Grafo construído:
 
 **Distância total:** 391,06 km.
 
+## Questão 7 — Município com mais vizinhos por estado
+
+Na execução registrada, foram analisados 5.570 municípios; uma consulta falhou por problema de rede. O grafo não direcionado teve 2.965 arestas entre municípios separados por até 15 km. A tabela mostra todos os municípios empatados com o maior número de vizinhos em cada UF. Para as UFs cujo grau máximo foi zero, os municípios empatados foram agrupados para evitar repetir linhas idênticas.
+
+| UF | Município(s) com maior número de vizinhos | Código IBGE | Vizinhos | Vizinhos em outra UF |
+|:---:|---|---:|---:|---:|
+| AC | Todos os 22 municípios empatados | — | 0 | 0 |
+| AL | São Brás | 2708204 | 4 | 2 |
+| AL | Jacaré dos Homens | 2703403 | 4 | 0 |
+| AL | Taquarana | 2709103 | 4 | 0 |
+| AL | Monteirópolis | 2705408 | 4 | 0 |
+| AL | Tanque d'Arca | 2709004 | 4 | 0 |
+| AL | Belém | 2700805 | 4 | 0 |
+| AL | Olho d'Água das Flores | 2705705 | 4 | 0 |
+| AL | Mar Vermelho | 2704906 | 4 | 0 |
+| AL | Porto de Pedras | 2707404 | 4 | 0 |
+| AL | Jundiá | 2703908 | 4 | 0 |
+| AL | Novo Lino | 2705606 | 4 | 1 |
+| AL | Colônia Leopoldina | 2702108 | 4 | 2 |
+| AL | Campestre | 2701357 | 4 | 1 |
+| AM | Nhamundá | 1303007 | 1 | 1 |
+| AP | Itaubal | 1600253 | 1 | 0 |
+| AP | Macapá | 1600303 | 1 | 0 |
+| BA | Muniz Ferreira | 2922201 | 5 | 0 |
+| BA | Cruz das Almas | 2909802 | 5 | 0 |
+| BA | Governador Mangabeira | 2911600 | 5 | 0 |
+| CE | Acarape | 2300150 | 3 | 0 |
+| CE | Itaitinga | 2306256 | 3 | 0 |
+| CE | Maracanaú | 2307650 | 3 | 0 |
+| CE | Uruburetama | 2313807 | 3 | 0 |
+| DF | Brasília | 5300108 | 0 | 0 |
+| ES | Bom Jesus do Norte | 3201100 | 3 | 1 |
+| ES | Apiacá | 3200508 | 3 | 1 |
+| ES | São José do Calçado | 3204807 | 3 | 1 |
+| GO | Nova Veneza | 5215009 | 4 | 0 |
+| MA | Esperantinópolis | 2104008 | 2 | 0 |
+| MA | Bernardo do Mearim | 2101939 | 2 | 0 |
+| MA | Pedreiras | 2108207 | 2 | 0 |
+| MA | Lago dos Rodrigues | 2105948 | 2 | 0 |
+| MA | Igarapé Grande | 2105203 | 2 | 0 |
+| MA | Trizidela do Vale | 2112233 | 2 | 0 |
+| MA | Lago do Junco | 2105807 | 2 | 0 |
+| MA | Matinha | 2106508 | 2 | 0 |
+| MA | Olinda Nova do Maranhão | 2107456 | 2 | 0 |
+| MA | São Vicente Ferrer | 2111706 | 2 | 0 |
+| MA | São Bento | 2110500 | 2 | 0 |
+| MA | Paço do Lumiar | 2107506 | 2 | 0 |
+| MA | Luís Domingues | 2106201 | 2 | 0 |
+| MG | Guarará | 3128501 | 6 | 0 |
+| MG | São José da Lapa | 3162955 | 6 | 0 |
+| MS | Todos os 79 municípios empatados | — | 0 | 0 |
+| MT | Todos os 141 municípios empatados | — | 0 | 0 |
+| PA | Ananindeua | 1500800 | 3 | 0 |
+| PB | Lagoa Seca | 2508307 | 8 | 0 |
+| PB | Pirpirituba | 2511806 | 8 | 0 |
+| PB | Lagoa de Dentro | 2508208 | 8 | 0 |
+| PE | Igarassu | 2606804 | 6 | 0 |
+| PI | Lagoinha do Piauí | 2205540 | 5 | 0 |
+| PR | Doutor Camargo | 4107306 | 4 | 0 |
+| PR | Indianópolis | 4110409 | 4 | 0 |
+| PR | Ourizona | 4117404 | 4 | 0 |
+| PR | Japurá | 4112405 | 4 | 0 |
+| PR | São Manoel do Paraná | 4125555 | 4 | 0 |
+| PR | Flórida | 4108106 | 4 | 0 |
+| RJ | Mesquita | 3302858 | 5 | 0 |
+| RN | Luís Gomes | 2407005 | 8 | 3 |
+| RO | Todos os 52 municípios empatados | — | 0 | 0 |
+| RR | Todos os 15 municípios empatados | — | 0 | 0 |
+| RS | Lindolfo Collor | 4311627 | 9 | 0 |
+| RS | Presidente Lucena | 4315149 | 9 | 0 |
+| RS | Bom Princípio | 4302352 | 9 | 0 |
+| RS | Tupandi | 4322251 | 9 | 0 |
+| SC | Sul Brasil | 4217758 | 8 | 0 |
+| SC | Bom Jesus do Oeste | 4202578 | 8 | 0 |
+| SE | Divina Pastora | 2802007 | 7 | 0 |
+| SP | Suzano | 3552502 | 7 | 0 |
+| SP | Itapevi | 3522505 | 7 | 0 |
+| SP | Carapicuíba | 3510609 | 7 | 0 |
+| SP | Jandira | 3525003 | 7 | 0 |
+| TO | Novo Alegre | 1715150 | 2 | 1 |
+| TO | Combinado | 1705557 | 2 | 1 |
+
+## Questão 8 — Caixeiro viajante
+
+Foi construído um grafo completo com os 19 municípios do Rio Grande do Norte iniciados pelas letras A ou B. O grafo possui 171 arestas, uma para cada par de municípios, com pesos calculados pela fórmula de Haversine.
+
+A rota inicial foi gerada pelo método do vizinho mais próximo, partindo de Acari. Em seguida, o algoritmo 2-opt tentou reduzir a distância invertendo segmentos da rota.
+
+- Distância da rota inicial: **1.142,58 km**
+- Distância após a otimização 2-opt: **1.021,13 km**
+
+| Trecho | Origem | Destino | Distância (km) |
+|---:|---|---|---:|
+| 1 | Acari | Alexandria | 148,77 |
+| 2 | Alexandria | Água Nova | 40,48 |
+| 3 | Água Nova | Antônio Martins | 43,66 |
+| 4 | Antônio Martins | Almino Afonso | 19,93 |
+| 5 | Almino Afonso | Apodi | 60,13 |
+| 6 | Apodi | Baraúna | 66,29 |
+| 7 | Baraúna | Areia Branca | 69,37 |
+| 8 | Areia Branca | Assú | 63,45 |
+| 9 | Assú | Alto do Rodrigues | 44,81 |
+| 10 | Alto do Rodrigues | Afonso Bezerra | 16,26 |
+| 11 | Afonso Bezerra | Angicos | 22,97 |
+| 12 | Angicos | Bento Fernandes | 80,82 |
+| 13 | Bento Fernandes | Arez | 86,89 |
+| 14 | Arez | Baía Formosa | 30,33 |
+| 15 | Baía Formosa | Brejinho | 43,86 |
+| 16 | Brejinho | Bom Jesus | 32,61 |
+| 17 | Bom Jesus | Barcelona | 37,61 |
+| 18 | Barcelona | Bodó | 56,22 |
+| 19 | Bodó | Acari | 56,67 |
+
+**Distância geográfica total após 2-opt:** 1.021,13 km.
+
+O método do vizinho mais próximo com 2-opt é heurístico: melhora a rota inicial, mas não garante que encontrou a menor rota global. Portanto, 1.021,13 km é o resultado obtido pelo programa, não uma prova de ótimo.
+
+### Visualização do percurso
+
+[Abrir a rota completa no Google Maps](https://www.google.com/maps/dir/-6.423950,-36.639350/-6.365650,-37.984400/-6.208850,-38.314950/-6.213250,-37.920050/-6.156850,-37.748900/-5.628800,-37.865950/-5.081900,-37.627650/-5.021650,-37.004300/-5.592250,-37.005600/-5.342750,-36.687700/-5.484150,-36.650150/-5.642400,-36.516700/-5.670900,-35.786900/-6.195250,-35.204450/-6.419300,-35.047900/-6.215850,-35.387900/-6.005900,-35.593800/-5.985350,-35.933300/-5.954100,-36.440700/-6.423950,-36.639350/)
+
+As distâncias da tabela são geográficas, calculadas em linha reta por Haversine. No Google Maps, a distância rodoviária exibida para o percurso completo foi de **1.502 km**, cerca de **481 km (47,1%)** a mais que o total geográfico de 1.021,13 km. Essa diferença ocorre porque o Maps calcula o percurso pela malha rodoviária, enquanto Haversine mede linhas retas entre as coordenadas.
