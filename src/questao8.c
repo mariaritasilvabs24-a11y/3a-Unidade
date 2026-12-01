@@ -158,6 +158,10 @@ int main() {
     for (int i = 10; i <= N; i++) {
         printf("%.6f,%.6f/", cidades[rota[i]].lat, cidades[rota[i]].lon);
     }
+    printf("\n\nTeste de rota completa em um unico link do Google Maps:\nhttps://www.google.com/maps/dir/");
+    for (int i = 0; i <= N; i++) {
+        printf("%.6f,%.6f/", cidades[rota[i]].lat, cidades[rota[i]].lon);
+    }
     printf("\n");
 
     return 0;
