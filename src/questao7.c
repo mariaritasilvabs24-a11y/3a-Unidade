@@ -2,6 +2,7 @@
 #include <stdio.h>
 #include <stdlib.h>
 #include <string.h>
+#include <unistd.h>
 #include "ibge_api.h"
 
 #define RAIO_TERRA_KM 6371.0
@@ -77,18 +78,43 @@ int main() {
 
     static ListaCodigos lista = { .total = 0 };
     printf("A obter lista de codigos do IBGE...\n");
-    if (ibgeListarMunicipios(coletarTodosCodigos, &lista) != IBGE_OK) {
+
+    IbgeStatus statusLista = IBGE_OK;
+    for (int t = 0; t < 5; t++) {
+        lista.total = 0;
+        statusLista = ibgeListarMunicipios(coletarTodosCodigos, &lista);
+        if (statusLista == IBGE_OK && lista.total > 0) {
+            break;
+        }
+        printf("Servidor do IBGE instavel, tentando listar novamente (%d/5)...\n", t + 1);
+        usleep(500000);
+    }
+
+    if (statusLista != IBGE_OK || lista.total == 0) {
         printf("Erro ao listar municipios.\n");
         return 1;
     }
 
     static NoMunicipio nos[MAX_MUNICIPIOS_BR];
     int n = 0;
+    int falhas = 0;
 
     printf("A carregar coordenadas de %d municipios do Brasil...\n", lista.total);
     for (int i = 0; i < lista.total; i++) {
         Municipio m;
-        if (ibgeBuscarMunicipio(lista.codigos[i], &m) == IBGE_OK) {
+        IbgeStatus st = IBGE_OK;
+        int tentativas = 0;
+
+        while (tentativas < 5) {
+            st = ibgeBuscarMunicipio(lista.codigos[i], &m);
+            if (st == IBGE_OK) {
+                break;
+            }
+            tentativas++;
+            usleep(200000);
+        }
+
+        if (st == IBGE_OK) {
             nos[n].codigo = m.codigo;
             strncpy(nos[n].nome, m.nome, sizeof(nos[n].nome) - 1);
             nos[n].nome[sizeof(nos[n].nome) - 1] = '\0';
@@ -98,9 +124,12 @@ int main() {
             nos[n].totalVizinhos = 0;
             nos[n].vizinhosOutraUF = 0;
             n++;
+        } else {
+            falhas++;
         }
+
         if ((i + 1) % 500 == 0 || i + 1 == lista.total) {
-            printf("Progresso: %d / %d municipios processados...\n", i + 1, lista.total);
+            printf("Progresso: %d / %d municipios processados (falhas: %d)...\n", i + 1, lista.total, falhas);
         }
     }
 
@@ -130,7 +159,7 @@ int main() {
     }
 
     printf("\n=== Questao 7: Municipio com Mais Vizinhos (<= %.0f km) por UF ===\n", DISTANCIA_MAXIMA_KM);
-    printf("Total de municipios: %d | Total de arestas no Brasil: %ld\n\n", n, totalArestas);
+    printf("Total de municipios: %d (falhas de rede: %d) | Total de arestas no Brasil: %ld\n\n", n, falhas, totalArestas);
     printf("%-4s | %-28s | %-8s | %-10s | %-12s\n",
            "UF", "Municipio", "Codigo", "Vizinhos", "Outra UF");
     printf("-----+------------------------------+----------+------------+-------------\n");
