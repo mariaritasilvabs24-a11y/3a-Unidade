@@ -1,5 +1,5 @@
 CC = gcc
-CFLAGS = -std=c11 -Wall -Wextra -Wpedantic -Iinclude
+CFLAGS = -std=c11 -D_DEFAULT_SOURCE -Wall -Wextra -Wpedantic -Iinclude
 LIBS = -Llib -libge -lm -Wl,-rpath,'$$ORIGIN/lib'
 
 all: listarMunicipios questao1 questao2 questao3 questao5 questao6 questao7 questao8
