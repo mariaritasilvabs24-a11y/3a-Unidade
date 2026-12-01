@@ -1,5 +1,12 @@
 # Trabalho 3a Unidade LAED2
 
+## Autores
+* Maria Rita de Almeida Silva - 2023011844 
+* Fernando Gomes Teixeira - 2026022624
+* Francisco Orlando Queiroz da Silva - 2022010340
+
+
+
 Trabalho em C que consulta municípios pela biblioteca IBGE e implementa exercícios de distância geográfica e grafos.
 
 As distâncias são calculadas pela fórmula de Haversine, usando raio terrestre de 6371 km e as coordenadas aproximadas fornecidas pela biblioteca. Elas representam distâncias em linha reta, não distâncias rodoviárias.
