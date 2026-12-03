@@ -4,11 +4,16 @@
 #include "ibge_api.h"
 
 #define RAIO_TERRA_KM 6371.0
+
 #define PI 3.14159265358979323846
+
 #define CODIGO_PAU_DOS_FERROS 2409407
+
 #define CODIGO_NATAL 2408102
-#define DISTANCIA_MAXIMA_KM 20.0
-#define MAX_CIDADES_RN 200
+
+#define DISTANCIA_MAXIMA_KM 20.0 // Limite máximo de distância para criar uma aresta entre duas cidades
+
+#define MAX_CIDADES_RN 200 // Capacidade para armazenar os 167 municípios do RN
 
 typedef struct {
     int codigos[MAX_CIDADES_RN];
@@ -19,6 +24,7 @@ double grausParaRadianos(double graus) {
     return graus * (PI / 180.0);
 }
 
+// Fórmula de Haversine
 double calcularDistanciaHaversine(double lat1, double lon1, double lat2, double lon2) {
     double dLat = grausParaRadianos(lat2 - lat1);
     double dLon = grausParaRadianos(lon2 - lon1);
@@ -32,6 +38,7 @@ double calcularDistanciaHaversine(double lat1, double lon1, double lat2, double 
     return RAIO_TERRA_KM * c;
 }
 
+// Callback que filtra apenas os municípios do Rio Grande do Norte
 int coletarCodigosRN(int codigo, const char *nome, void *contexto) {
     (void)nome;
     if (codigo / 100000 == 24) {
@@ -51,6 +58,7 @@ int main() {
     int n = 0;
     int idxOrigem = -1, idxDestino = -1;
 
+    // Carrega os vértices do grafo e identifica os índices de Pau dos Ferros e Natal
     for (int i = 0; i < lista.total; i++) {
         if (ibgeBuscarMunicipio(lista.codigos[i], &cidades[n]) == IBGE_OK) {
             if (cidades[n].codigo == CODIGO_PAU_DOS_FERROS) idxOrigem = n;
@@ -64,7 +72,7 @@ int main() {
         return 1;
     }
 
-    // Construcao do grafo (matriz de adjacencia com pesos)
+    // Construção do grafo não direcionado via matriz de adjacência 
     double grafo[MAX_CIDADES_RN][MAX_CIDADES_RN];
     int totalArestas = 0;
 
@@ -74,6 +82,7 @@ int main() {
         }
     }
 
+// Cria arestas simétricas entre pares de municípios separados por até 20 km
     for (int i = 0; i < n; i++) {
         for (int j = i + 1; j < n; j++) {
             double d = calcularDistanciaHaversine(
@@ -91,9 +100,9 @@ int main() {
     printf("=== Questao 5: Rota entre Pau dos Ferros e Natal (limite %.0f km) ===\n", DISTANCIA_MAXIMA_KM);
     printf("Vertices (municipios do RN): %d | Arestas criadas: %d\n\n", n, totalArestas);
 
-    // Busca em Largura (BFS)
+   // verifica alcançabilidade e encontra o caminho com menor número de saltos
     bool visitado[MAX_CIDADES_RN] = { false };
-    int anterior[MAX_CIDADES_RN];
+    int anterior[MAX_CIDADES_RN]; // Armazena o predecessor de cada vértice para reconstruir a rota
     int fila[MAX_CIDADES_RN];
     int inicio = 0, fim = 0;
 
@@ -120,6 +129,7 @@ int main() {
         }
     }
 
+    // Reconstrói o caminho de trás para frente usando o vetor anterior[]
     if (encontrou) {
         int caminho[MAX_CIDADES_RN];
         int tamCaminho = 0;
