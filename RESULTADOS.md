@@ -9,8 +9,7 @@ a = \sin^2\left(\frac{\Delta\varphi}{2}\right) + \cos(\varphi_1) \cdot \cos(\var
 $$
 
 $$
-c = 2\,\operatorname{atan2}\left(\sqrt{a},\sqrt{1-a}\right)
-$$
+c = 2\,\mathrm{atan2}\left(\sqrt{a},\sqrt{1-a}\right)$$
 
 $$
 d = R \cdot c

@@ -40,7 +40,7 @@ a = \sin^2\left(\frac{\Delta\varphi}{2}\right) +
 $$
 
 $$
-c = 2 \times \operatorname{atan2}(\sqrt{a}, \sqrt{1-a})
+c = 2 \times \mathrm{atan2}(\sqrt{a}, \sqrt{1-a})
 $$
 
 $$
