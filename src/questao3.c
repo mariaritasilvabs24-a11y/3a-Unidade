@@ -3,11 +3,16 @@
 #include "ibge_api.h"
 
 #define RAIO_TERRA_KM 6371.0
+
 #define PI 3.14159265358979323846
+
 #define CODIGO_PAU_DOS_FERROS 2409407
+
 #define CODIGO_MOSSORO 2408003
+
 #define RAIO_MAXIMO_KM 100.0
-#define MAX_CIDADES_RN 250
+
+#define MAX_CIDADES_RN 250 // Capacidade para armazenar os 167 municípios do RN
 
 typedef struct {
     int codigos[MAX_CIDADES_RN];
@@ -18,6 +23,7 @@ double grausParaRadianos(double graus) {
     return graus * (PI / 180.0);
 }
 
+// Fórmula de Haversine
 double calcularDistanciaHaversine(double lat1, double lon1, double lat2, double lon2) {
     double dLat = grausParaRadianos(lat2 - lat1);
     double dLon = grausParaRadianos(lon2 - lon1);
@@ -31,6 +37,7 @@ double calcularDistanciaHaversine(double lat1, double lon1, double lat2, double 
     return RAIO_TERRA_KM * c;
 }
 
+// Callback que filtra apenas os municípios do Rio Grande do Norte 
 int coletarCodigosRN(int codigo, const char *nome, void *contexto) {
     (void)nome;
     if (codigo / 100000 == 24) {
@@ -50,12 +57,14 @@ int main() {
         return 1;
     }
 
-    ListaCodigos lista = { .total = 0 };
+    ListaCodigos lista = { .total = 0 }; // Coleta todos os códigos IBGE do RN
     ibgeListarMunicipios(coletarCodigosRN, &lista);
 
     printf("=== Municipios do RN a ate %.0f km de Mossoro E Pau dos Ferros ===\n\n", RAIO_MAXIMO_KM);
     int encontrados = 0;
+    
 
+    // distância <= 100 km simultaneamente para as duas cidades
     for (int i = 0; i < lista.total; i++) {
         Municipio m;
         if (ibgeBuscarMunicipio(lista.codigos[i], &m) == IBGE_OK) {
