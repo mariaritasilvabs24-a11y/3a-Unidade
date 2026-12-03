@@ -6,10 +6,14 @@
 #include "ibge_api.h"
 
 #define RAIO_TERRA_KM 6371.0
-#define PI 3.14159265358979323846
-#define DISTANCIA_MAXIMA_KM 15.0
-#define MAX_MUNICIPIOS_BR 6000
 
+#define PI 3.14159265358979323846
+
+#define DISTANCIA_MAXIMA_KM 15.0 // Limite máximo de distância para considerar dois municípios vizinhos
+
+#define MAX_MUNICIPIOS_BR 6000 // Capacidade para armazenar todos os 5.570 municípios do Brasil
+
+// Representa um vértice do grafo nacional com grau total e conexões interestaduais
 typedef struct {
     int codigo;
     char nome[100];
@@ -20,11 +24,13 @@ typedef struct {
     int vizinhosOutraUF;
 } NoMunicipio;
 
+// Armazena os códigos IBGE coletados na listagem inicial
 typedef struct {
     int codigos[MAX_MUNICIPIOS_BR];
     int total;
 } ListaCodigos;
 
+// Mapeia o código numérico IBGE de 2 dígitos para a sigla da Unidade Federativa
 typedef struct {
     int codigo;
     const char *sigla;
@@ -43,6 +49,7 @@ double grausParaRadianos(double graus) {
     return graus * (PI / 180.0);
 }
 
+// Fórmula de Haversine
 double calcularDistanciaHaversine(double lat1, double lon1, double lat2, double lon2) {
     double dLat = grausParaRadianos(lat2 - lat1);
     double dLon = grausParaRadianos(lon2 - lon1);
@@ -56,6 +63,7 @@ double calcularDistanciaHaversine(double lat1, double lon1, double lat2, double 
     return RAIO_TERRA_KM * c;
 }
 
+// Callback que coleta todos os códigos IBGE do país
 int coletarTodosCodigos(int codigo, const char *nome, void *contexto) {
     (void)nome;
     ListaCodigos *lista = (ListaCodigos *)contexto;
@@ -65,6 +73,7 @@ int coletarTodosCodigos(int codigo, const char *nome, void *contexto) {
     return 1;
 }
 
+// Comparador utilizado pelo qsort para ordenar municípios do sul para o norte (latitude crescente)
 int compararPorLatitude(const void *a, const void *b) {
     const NoMunicipio *m1 = (const NoMunicipio *)a;
     const NoMunicipio *m2 = (const NoMunicipio *)b;
@@ -78,7 +87,8 @@ int main() {
 
     static ListaCodigos lista = { .total = 0 };
     printf("A obter lista de codigos do IBGE...\n");
-
+    
+// Retentativa automática (até 5x) para contornar instabilidades temporárias na API
     IbgeStatus statusLista = IBGE_OK;
     for (int t = 0; t < 5; t++) {
         lista.total = 0;
@@ -99,6 +109,7 @@ int main() {
     int n = 0;
     int falhas = 0;
 
+    // Consulta coordenadas de todos os municípios brasileiros com até 5 tentativas por cidade
     printf("A carregar coordenadas de %d municipios do Brasil...\n", lista.total);
     for (int i = 0; i < lista.total; i++) {
         Municipio m;
@@ -133,8 +144,10 @@ int main() {
         }
     }
 
+    // Ordenação por latitude para otimizar a busca de pares vizinhos
     qsort(nos, n, sizeof(NoMunicipio), compararPorLatitude);
 
+    // Contagem de arestas
     long totalArestas = 0;
     for (int i = 0; i < n; i++) {
         for (int j = i + 1; j < n; j++) {
