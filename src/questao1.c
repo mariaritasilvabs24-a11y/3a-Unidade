@@ -8,10 +8,16 @@
 
 #define RAIO_TERRA_KM 6371.0
 
+// Códigos IBGE configuráveis dos dois municípios comparados (padrão: Pau dos Ferros e Mossoró)
+#define CODIGO_MUNICIPIO_1 2409407
+#define CODIGO_MUNICIPIO_2 2408003
+
+// Converte graus decimais para radianos 
 static double grausParaRadianos(double graus) {
     return graus * (M_PI / 180.0);
 }
 
+// Fórmula de Haversine
 static double calcularDistanciaHaversine(double lat1, double lon1, double lat2, double lon2) {
     double phi1 = grausParaRadianos(lat1);
     double lambda1 = grausParaRadianos(lon1);
@@ -35,13 +41,15 @@ int main(void) {
     Municipio mossoro;
     IbgeStatus status;
 
-    status = ibgeBuscarMunicipio(2409407, &pauDosFerros);
+
+    status = ibgeBuscarMunicipio(CODIGO_MUNICIPIO_1, &pauDosFerros);    // coordenadas geográficas do 1º município na API do IBGE
     if (status != IBGE_OK) {
         fprintf(stderr, "Erro ao consultar Pau dos Ferros: %s\n", ibgeStatusMensagem(status));
         return 1;
     }
 
-    status = ibgeBuscarMunicipio(2408003, &mossoro);
+
+    status = ibgeBuscarMunicipio(CODIGO_MUNICIPIO_2, &mossoro);   // coordenadas geográficas do 2º município na API do IBGE
     if (status != IBGE_OK) {
         fprintf(stderr, "Erro ao consultar Mossoro: %s\n", ibgeStatusMensagem(status));
         return 1;
