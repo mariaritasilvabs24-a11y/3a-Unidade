@@ -2,16 +2,18 @@
 
 Este relatório apresenta os resultados obtidos com os programas em C desenvolvidos para a atividade sobre localização de municípios e grafos.
 
-Cada município foi representado por um vértice. Para calcular a distância entre dois municípios, utilizou-se a fórmula de Haversine, adotando o raio médio da Terra $R = 6371\text{ km}$:
+Cada município foi representado por um vértice. Para calcular a distância entre dois municípios, utilizou-se a fórmula de Haversine, adotando o raio médio da Terra (`R = 6371 km`):
 
 $$
-\begin{aligned}
-a &= \sin^2\left(\frac{\Delta\varphi}{2}\right)
-+ \cos(\varphi_1)\cos(\varphi_2)
-\sin^2\left(\frac{\Delta\lambda}{2}\right) \\
-c &= 2\,\mathrm{atan2}\left(\sqrt{a},\sqrt{1-a}\right) \\
-d &= R \cdot c
-\end{aligned}
+a = \sin^2\left(\frac{\Delta\varphi}{2}\right) + \cos(\varphi_1) \cdot \cos(\varphi_2) \cdot \sin^2\left(\frac{\Delta\lambda}{2}\right)
+$$
+
+$$
+c = 2\,\operatorname{atan2}\left(\sqrt{a},\sqrt{1-a}\right)
+$$
+
+$$
+d = R \cdot c
 $$
 
 As coordenadas foram obtidas pela biblioteca IBGE a partir da caixa envolvente aproximada de cada município. Portanto, as distâncias calculadas representam a distância geográfica em linha reta e não o percurso por rodovias.
