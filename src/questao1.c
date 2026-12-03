@@ -8,7 +8,7 @@
 
 #define RAIO_TERRA_KM 6371.0
 
-// Códigos IBGE configuráveis dos dois municípios comparados (padrão: Pau dos Ferros e Mossoró)
+// códigos IBGE configuráveis dos dois municípios comparados (padrão: Pau dos Ferros e Mossoró)
 #define CODIGO_MUNICIPIO_1 2409407
 #define CODIGO_MUNICIPIO_2 2408003
 
