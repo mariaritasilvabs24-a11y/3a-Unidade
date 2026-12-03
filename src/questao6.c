@@ -5,11 +5,16 @@
 #include "ibge_api.h"
 
 #define RAIO_TERRA_KM 6371.0
+
 #define PI 3.14159265358979323846
+
 #define CODIGO_PAU_DOS_FERROS 2409407
+
 #define CODIGO_JOAO_PESSOA 2507507
-#define DISTANCIA_MAXIMA_KM 30.0
-#define MAX_CIDADES 700
+
+#define DISTANCIA_MAXIMA_KM 30.0 // Limite máximo por trecho (aresta) permitido na rota
+
+#define MAX_CIDADES 700 // Capacidade para armazenar os 574 municípios de RN, CE e PB
 
 typedef struct {
     int codigos[MAX_CIDADES];
@@ -20,6 +25,7 @@ double grausParaRadianos(double graus) {
     return graus * (PI / 180.0);
 }
 
+// Fórmula de Haversine
 double calcularDistanciaHaversine(double lat1, double lon1, double lat2, double lon2) {
     double dLat = grausParaRadianos(lat2 - lat1);
     double dLon = grausParaRadianos(lon2 - lon1);
@@ -33,6 +39,7 @@ double calcularDistanciaHaversine(double lat1, double lon1, double lat2, double 
     return RAIO_TERRA_KM * c;
 }
 
+// Retorna a sigla da UF a partir dos dois primeiros dígitos do código IBGE
 const char* obterUF(int codigo) {
     int uf = codigo / 100000;
     if (uf == 23) return "CE";
@@ -41,6 +48,7 @@ const char* obterUF(int codigo) {
     return "??";
 }
 
+// Callback que filtra apenas os municípios do CE (23), RN (24) e PB (25)
 int coletarCodigosNordeste(int codigo, const char *nome, void *contexto) {
     (void)nome;
     int uf = codigo / 100000;
@@ -53,13 +61,14 @@ int coletarCodigosNordeste(int codigo, const char *nome, void *contexto) {
     return 1;
 }
 
+// encontra o caminho de menor distância acumulada respeitando o limite por aresta
 bool dijkstra(int n, double distMat[MAX_CIDADES][MAX_CIDADES], double limite,
               int origem, int destino, double dist[], int anterior[]) {
     bool visitado[MAX_CIDADES];
 
     for (int i = 0; i < n; i++) {
-        dist[i] = DBL_MAX;
-        anterior[i] = -1;
+        dist[i] = DBL_MAX; // Inicializa todas as distâncias como infinito
+        anterior[i] = -1; // Armazena o predecessor para reconstruir o caminho
         visitado[i] = false;
     }
 
@@ -99,6 +108,7 @@ int main() {
     int n = 0;
     int idxOrigem = -1, idxDestino = -1;
 
+    // Carrega os vértices do grafo (RN, CE e PB) e identifica origem e destino
     printf("Carregando dados dos municipios do RN, CE e PB...\n");
     for (int i = 0; i < lista.total; i++) {
         if (ibgeBuscarMunicipio(lista.codigos[i], &cidades[n]) == IBGE_OK) {
@@ -139,6 +149,7 @@ int main() {
     int anterior[MAX_CIDADES];
 
     if (dijkstra(n, distMat, DISTANCIA_MAXIMA_KM, idxOrigem, idxDestino, dist, anterior)) {
+        // Reconstrói o caminho mínimo de trás para frente usando o vetor anterior[]
         int caminho[MAX_CIDADES];
         int tam = 0;
         for (int v = idxDestino; v != -1; v = anterior[v]) {
