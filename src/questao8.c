@@ -4,9 +4,12 @@
 #include "ibge_api.h"
 
 #define RAIO_TERRA_KM 6371.0
-#define PI 3.14159265358979323846
-#define N 19
 
+#define PI 3.14159265358979323846
+
+#define N 19 // 19 municípios do RN iniciados com as letras A ou B
+
+// Representa cada vértice do Problema do Caixeiro Viajante (TSP)
 typedef struct {
     int codigo;
     const char *nome;
@@ -14,6 +17,7 @@ typedef struct {
     double lon;
 } CidadeTSP;
 
+// Lista inicial com os 19 municípios-alvo e coordenadas de fallback
 static CidadeTSP cidades[N] = {
     {2400109, "Acari",             -6.423950, -36.639350},
     {2400208, "Assu",              -5.592250, -37.005600},
@@ -36,12 +40,14 @@ static CidadeTSP cidades[N] = {
     {2401800, "Brejinho",          -6.215850, -35.387900}
 };
 
-static double distMat[N][N];
+
+static double distMat[N][N]; // Matriz de adjacência do grafo completo K_19 (171 arestas ponderadas)
 
 double grausParaRadianos(double graus) {
     return graus * (PI / 180.0);
 }
 
+// Fórmula de Haversine
 double calcularDistanciaHaversine(double lat1, double lon1, double lat2, double lon2) {
     double dLat = grausParaRadianos(lat2 - lat1);
     double dLon = grausParaRadianos(lon2 - lon1);
@@ -55,6 +61,7 @@ double calcularDistanciaHaversine(double lat1, double lon1, double lat2, double 
     return RAIO_TERRA_KM * c;
 }
 
+// Soma as distâncias dos N trechos que formam o ciclo hamiltoniano fechado
 double custoTotalRota(const int rota[N + 1]) {
     double soma = 0.0;
     for (int i = 0; i < N; i++) {
@@ -63,6 +70,7 @@ double custoTotalRota(const int rota[N + 1]) {
     return soma;
 }
 
+// Inverte a ordem das cidades entre os índices i e k
 void inverterSegmento(int rota[N + 1], int i, int k) {
     while (i < k) {
         int tmp = rota[i];
@@ -74,6 +82,7 @@ void inverterSegmento(int rota[N + 1], int i, int k) {
 }
 
 int main() {
+    // Atualiza as coordenadas de cada município em tempo real pela API do IBGE
     for (int i = 0; i < N; i++) {
         Municipio m;
         if (ibgeBuscarMunicipio(cidades[i].codigo, &m) == IBGE_OK) {
@@ -94,6 +103,7 @@ int main() {
         }
     }
 
+    // Etapa 1: Vizinho Mais Próximo partindo de Acari (índice 0)
     int rota[N + 1];
     bool visitado[N] = { false };
     rota[0] = 0;
@@ -113,10 +123,11 @@ int main() {
         rota[passo] = prox;
         visitado[prox] = true;
     }
-    rota[N] = 0;
+    rota[N] = 0; // Fecha o ciclo retornando à cidade inicial 
 
     double custoInicial = custoTotalRota(rota);
 
+    // Etapa 2: Otimização 2-opt para descruzar arestas e reduzir a distância total
     bool melhorou = true;
     while (melhorou) {
         melhorou = false;
@@ -150,6 +161,7 @@ int main() {
     printf("-------+----------------------+----------------------+-------------\n");
     printf("DISTANCIA GEOGRAFICA TOTAL (HAVERSINE): %.2f km\n\n", custoOtimo);
 
+    // Gera URLs diretas do Google Maps para inspeção visual do percurso
     printf("Trecho 1 Google Maps (Acari ate 10a cidade):\nhttps://www.google.com/maps/dir/");
     for (int i = 0; i <= 10; i++) {
         printf("%.6f,%.6f/", cidades[rota[i]].lat, cidades[rota[i]].lon);
